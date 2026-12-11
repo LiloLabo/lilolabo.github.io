@@ -1,444 +1,1333 @@
 <!DOCTYPE html>
-<html class="no-js ss-preload" lang="en">
+<html lang="en">
 
 <head>
-
-    <!--- basic page needs
-    ================================================== -->
     <meta charset="utf-8">
-    <title>Lilo Surya Waskita</title>
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <!-- mobile specific metas
-    ================================================== -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lilo | Fullstack developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --page: #EDE8DC;
+            --win: #FFF8E7;
+            --side: #D9E4D0;
+            --ink: #111;
+            --acc: #F2B632;
+            --acc2: #E5A11F;
+            --card: #fff
+        }
 
-    <!-- CSS
-    ================================================== -->
-    <link rel="stylesheet" href="css/vendor.css">
-    <link rel="stylesheet" href="css/styles.css">
+        * {
+            box-sizing: border-box
+        }
 
-    <!-- favicons
-    ================================================== -->
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="manifest" href="site.webmanifest">
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
 
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font: 400 15px/1.55 'IBM Plex Sans', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px
+        }
+
+        h1,
+        h2,
+        h3,
+        .mono {
+            font-family: 'Space Mono', ui-monospace, monospace;
+            font-weight: 700;
+            margin: 0
+        }
+
+        #bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        .win {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1040px;
+            min-height: 640px;
+            display: flex;
+            background: var(--win);
+            border: 2px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--ink)
+        }
+
+        .side {
+            width: 190px;
+            flex: none;
+            background: var(--side);
+            border-right: 2px solid var(--ink);
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            margin: 0 6px 22px
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 10px;
+            margin: 0 0 4px;
+            background: transparent;
+            color: var(--ink);
+            border: 2px solid transparent;
+            font: 700 13px 'Space Mono', monospace;
+            text-align: left;
+            cursor: pointer
+        }
+
+        .tab:hover {
+            border-color: var(--ink)
+        }
+
+        .tab[aria-current=page] {
+            background: var(--ink);
+            color: var(--win)
+        }
+
+        .tab:focus-visible,
+        .btn:focus-visible,
+        .soc:focus-visible {
+            outline: 3px solid var(--ink);
+            outline-offset: 2px
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 22px 28px 28px
+        }
+
+        .bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 22px
+        }
+
+        .path {
+            font: 700 13px 'Space Mono', monospace
+        }
+
+        .chip {
+            background: var(--acc);
+            border: 2px solid var(--ink);
+            padding: 3px 10px;
+            font: 700 12px 'Space Mono', monospace
+        }
+
+        .panel {
+            display: none
+        }
+
+        .panel.on {
+            display: block
+        }
+
+        h1 {
+            font-size: 30px;
+            line-height: 1.15;
+            margin: 0 0 16px
+        }
+
+        h2 {
+            font-size: 22px;
+            margin: 0 0 16px
+        }
+
+        h3 {
+            font-size: 15px
+        }
+
+        .box {
+            background: var(--card);
+            border: 2px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 14px
+        }
+
+        .hero {
+            background: var(--acc);
+            display: flex;
+            gap: 22px;
+            padding: 20px;
+            flex-wrap: wrap
+        }
+
+        .photo {
+            width: 170px;
+            height: 200px;
+            flex: none;
+            border: 2px solid var(--ink);
+            background: var(--acc2);
+            overflow: hidden
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 25%;
+            display: block
+        }
+
+        .hero-body {
+            flex: 1;
+            min-width: 240px
+        }
+
+        .name {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px
+        }
+
+        .name span {
+            font: 700 20px 'Space Mono', monospace
+        }
+
+        .mini {
+            display: flex;
+            gap: 8px
+        }
+
+        .mini a {
+            color: var(--ink);
+            font-size: 22px;
+            text-decoration: none
+        }
+
+        .role {
+            margin: 2px 0 14px
+        }
+
+        .facts {
+            list-style: none;
+            margin: 0 0 16px;
+            padding: 0;
+            display: grid;
+            gap: 10px
+        }
+
+        .facts li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500
+        }
+
+        .facts .ic {
+            width: 26px;
+            height: 26px
+        }
+
+        .plist {
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .prow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .prow div {
+            min-width: 0
+        }
+
+        .prow p {
+            margin: 2px 0 0;
+            font-size: 14px
+        }
+
+        .btn.live {
+            background: var(--acc)
+        }
+
+        .prow .btn {
+            min-width: 112px;
+            justify-content: center
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 0 0 14px
+        }
+
+        .stat {
+            background: var(--win);
+            border: 2px solid var(--ink);
+            padding: 8px 4px;
+            text-align: center
+        }
+
+        .stat b {
+            display: block;
+            font: 700 16px 'Space Mono', monospace
+        }
+
+        .stat small {
+            font-size: 12px
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: var(--card);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            font: 500 14px 'IBM Plex Sans', sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .08s, box-shadow .08s
+        }
+
+        .btn.dark {
+            background: var(--ink);
+            color: var(--win)
+        }
+
+        .btn,
+        .soc,
+        a.box,
+        #home .grid .box,
+        .tl .box,
+        #leadership .box,
+        .chip {
+            transition: transform .08s, box-shadow .08s
+        }
+
+        a.box {
+            color: inherit;
+            text-decoration: none;
+            display: block
+        }
+
+        a[href="#"] {
+            cursor: default
+        }
+
+        .btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink)
+        }
+
+        .btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 var(--ink)
+        }
+
+        :is(.soc, a.box, #leadership .box):hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink)
+        }
+
+        :is(.soc, a.box, #leadership .box):active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--ink)
+        }
+
+        .tl .box:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink)
+        }
+
+        .tl .box:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 var(--ink)
+        }
+
+        .chip {
+            display: inline-block;
+            color: var(--ink);
+            text-decoration: none;
+            box-shadow: 2px 2px 0 var(--ink);
+            cursor: pointer
+        }
+
+        .chip:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink)
+        }
+
+        .chip:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 var(--ink)
+        }
+
+        .mini a {
+            display: inline-block;
+            transition: transform .08s
+        }
+
+        .mini a:hover {
+            transform: translate(1px, 1px)
+        }
+
+        .mini a:active {
+            transform: translate(2px, 2px)
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap
+        }
+
+        .sub {
+            margin: 26px 0 12px
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+        }
+
+        .grid .box p {
+            margin: 6px 0 0;
+            font-size: 14px
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 8px 4px 0 0;
+            padding: 1px 8px;
+            border: 2px solid var(--ink);
+            background: var(--win);
+            font-size: 12px
+        }
+
+        .ic {
+            width: 22px;
+            height: 22px;
+            flex: none;
+            fill: none;
+            stroke: #111;
+            stroke-width: 2;
+            stroke-linejoin: miter;
+            stroke-linecap: butt;
+            filter: drop-shadow(1.5px 1.5px 0 #111);
+            overflow: visible
+        }
+
+        .icobox .ic {
+            width: 38px;
+            height: 38px;
+            margin-bottom: 6px
+        }
+
+        .tl {
+            list-style: none;
+            margin: 0;
+            padding: 0 0 0 34px;
+            border-left: 2px solid var(--ink)
+        }
+
+        .tl li {
+            position: relative;
+            margin: 0 0 18px
+        }
+
+        .num {
+            position: absolute;
+            left: -49px;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--win);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            font: 700 14px 'Space Mono', monospace
+        }
+
+        .now .num {
+            background: var(--acc)
+        }
+
+        .when {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--win);
+            padding: 1px 10px;
+            font: 700 12px 'Space Mono', monospace;
+            margin: 0 0 6px
+        }
+
+        .now .when {
+            background: var(--acc);
+            color: var(--ink);
+            border: 2px solid var(--ink)
+        }
+
+        .tl .box {
+            padding: 9px 14px;
+            box-shadow: 3px 3px 0 var(--ink)
+        }
+
+        .socials {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 24px
+        }
+
+        .soc {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: var(--card);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            font: 700 13px 'Space Mono', monospace;
+            text-decoration: none;
+            transition: transform .08s, box-shadow .08s
+        }
+
+        .soc i {
+            font-size: 22px
+        }
+
+        .bi {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: -4px
+        }
+
+        .mini .bi {
+            width: 26px;
+            height: 26px;
+            vertical-align: middle
+        }
+
+        .soc .bi {
+            width: 22px;
+            height: 22px;
+            vertical-align: middle
+        }
+
+        .brand .bi {
+            width: 22px;
+            height: 22px
+        }
+
+        h3 .bi {
+            margin-right: 4px
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(17, 17, 17, .4)
+        }
+
+        .modal[hidden] {
+            display: none
+        }
+
+        .mwin {
+            width: min(100%, 440px);
+            background: var(--win);
+            border: 2px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--ink);
+            animation: pop .14s ease-out
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.96);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .mbar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            background: var(--side);
+            border-bottom: 2px solid var(--ink)
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px
+        }
+
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 700 11px/1 'Space Mono', monospace;
+            color: transparent;
+            cursor: default
+        }
+
+        .dot.r {
+            background: #FF5F57;
+            cursor: pointer
+        }
+
+        .dot.y {
+            background: #FEBC2E
+        }
+
+        .dot.g {
+            background: #28C840
+        }
+
+        .dots:hover .dot {
+            color: var(--ink)
+        }
+
+        .dot:focus-visible {
+            outline: 3px solid var(--ink);
+            outline-offset: 2px
+        }
+
+        .mtitle {
+            flex: 1;
+            text-align: center;
+            margin-right: 56px;
+            font: 700 13px 'Space Mono', monospace
+        }
+
+        .mbody {
+            padding: 26px 24px 28px
+        }
+
+        .mname {
+            font: 700 26px 'Space Mono', monospace;
+            margin: 0 0 22px
+        }
+
+        .mact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .btn.big {
+            min-height: 58px;
+            justify-content: center;
+            font-size: 16px;
+            padding: 12px 16px
+        }
+
+        .btn.big .bi {
+            width: 22px;
+            height: 22px;
+            vertical-align: middle
+        }
+
+        @media (max-width:480px) {
+            .mact {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .mwin {
+                animation: none
+            }
+        }
+
+        .lb {
+            width: 26px;
+            height: 16px
+        }
+
+        h3 .ic {
+            vertical-align: -5px;
+            margin-right: 4px
+        }
+
+        @media (max-width:760px) {
+            body {
+                padding: 0;
+                align-items: stretch;
+                display: block
+            }
+
+            .win {
+                flex-direction: column-reverse;
+                min-height: 100vh;
+                border: 0;
+                box-shadow: none;
+                padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px))
+            }
+
+            .side {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 5;
+                width: auto;
+                flex-direction: row;
+                border-right: 0;
+                border-top: 2px solid var(--ink);
+                padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+                justify-content: space-between
+            }
+
+            .brand {
+                display: none
+            }
+
+            .tab {
+                flex-direction: column;
+                gap: 4px;
+                padding: 6px 2px;
+                margin: 0;
+                font-size: 10px;
+                justify-content: center;
+                text-align: center;
+                min-width: 0
+            }
+
+            .main {
+                padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 24px
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .photo {
+                width: 100%;
+                height: 240px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            .btn,
+            .soc,
+            a.box,
+            #home .grid .box,
+            .tl .box,
+            #leadership .box,
+            .chip,
+            .mini a {
+                transition: none
+            }
+        }
+    </style>
 </head>
 
-<body id="top">
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-home" viewBox="0 0 23 23">
+                <path fill="#F2B632" d="M3 11L11.5 3 20 11V20H3Z" />
+                <path fill="#fff" d="M9.5 20v-6h4v6" />
+            </symbol>
+            <symbol id="i-timeline" viewBox="0 0 23 23">
+                <path d="M5.5 5v13M8 5.5h12M8 12h12M8 18.5h12" />
+                <rect fill="#F2B632" x="3" y="3" width="5" height="5" />
+                <rect fill="#F2B632" x="3" y="9.5" width="5" height="5" />
+                <rect fill="#F2B632" x="3" y="16" width="5" height="5" />
+            </symbol>
+            <symbol id="i-folder" viewBox="0 0 23 23">
+                <path fill="#F2B632" d="M3 5h6l2 2.5h9V20H3Z" />
+                <path d="M3 10h17" />
+            </symbol>
+            <symbol id="i-bolt" viewBox="0 0 23 23">
+                <path fill="#F2B632" d="M12.5 2L4 13h6.5L9 21l9.5-12H12Z" />
+            </symbol>
+            <symbol id="i-users" viewBox="0 0 23 23">
+                <path fill="#D9E4D0" d="M14 14c3.5 0 6 2 6 6h-6" />
+                <circle fill="#D9E4D0" cx="15.5" cy="7.5" r="3" />
+                <path fill="#F2B632" d="M2 20c0-4 3-6.500 6-6.500s6 2.500 6 6.500Z" />
+                <circle fill="#fff" cx="8" cy="8" r="3.500" />
+            </symbol>
+            <symbol id="i-star" viewBox="0 0 23 23">
+                <path fill="#F2B632"
+                    d="M11.500 2l2.800 6 6.500.7-4.900 4.400 1.400 6.400-5.800-3.300-5.800 3.300 1.400-6.400L2.200 8.700l6.500-.7Z" />
+            </symbol>
+            <symbol id="i-mail" viewBox="0 0 23 23">
+                <rect fill="#fff" x="2.500" y="5" width="18" height="14" />
+                <path fill="#F2B632" d="M2.500 5l9 7 9-7Z" />
+            </symbol>
+            <symbol id="i-pencil" viewBox="0 0 23 23">
+                <path fill="#F2B632" d="M3 20l1.200-5L15 4.200 19.800 9 9 19.800Z" />
+                <path d="M12.500 6.800l4.700 4.700" />
+            </symbol>
+            <symbol id="i-music" viewBox="0 0 23 23">
+                <path d="M8.500 16.500V4.500l11-2v12" />
+                <circle fill="#F2B632" cx="6" cy="16.500" r="3" />
+                <circle fill="#F2B632" cx="17" cy="14.500" r="3" />
+            </symbol>
+            <symbol id="i-video" viewBox="0 0 23 23">
+                <rect fill="#F2B632" x="2.500" y="5.500" width="12" height="12" />
+                <path fill="#fff" d="M14.500 9.500l6-3v10l-6-3Z" />
+            </symbol>
+            <symbol id="i-camera" viewBox="0 0 23 23">
+                <path fill="#F2B632" d="M2.500 7.500h4l2-3h6l2 3h4V19h-18Z" />
+                <circle fill="#fff" cx="11.500" cy="13" r="3.500" />
+            </symbol>
+            <symbol id="i-game" viewBox="0 0 23 23">
+                <rect fill="#F2B632" x="2" y="6.500" width="19" height="11" rx="3" />
+                <path d="M7 9.500v5M4.500 12h5" />
+                <circle cx="15.500" cy="11" r="1" fill="#111" />
+                <circle cx="18" cy="13.500" r="1" fill="#111" />
+            </symbol>
+            <symbol id="i-movie" viewBox="0 0 23 23">
+                <rect fill="#fff" x="3" y="9" width="17" height="11" />
+                <rect fill="#F2B632" x="3" y="4.500" width="17" height="4.500" />
+                <path d="M8.500 4.500L6.500 9M14 4.500L12 9" />
+            </symbol>
+            <symbol id="i-school" viewBox="0 0 23 23">
+                <path fill="#fff" d="M2 9l9.500-5L21 9l-9.500 5Z" />
+                <path fill="#D9E4D0" d="M6 12v5c3 2.500 8 2.500 11 0v-5l-5.500 3Z" />
+            </symbol>
+            <symbol id="i-pin" viewBox="0 0 23 23">
+                <path fill="#fff"
+                    d="M11.500 21S5 14.500 5 9.500a6.500 6.500 0 0 1 13 0c0 5-6.500 11.500-6.500 11.500Z" />
+                <circle fill="#111" cx="11.500" cy="9.500" r="2" />
+            </symbol>
+            <symbol id="b-github" viewBox="0 0 24 24">
+                <path
+                    d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+            </symbol>
+            <symbol id="b-linkedin" viewBox="0 0 24 24">
+                <path d="M8 11v5" />
+                <path d="M8 8v.01" />
+                <path d="M12 16v-5" />
+                <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+            </symbol>
+            <symbol id="b-pinterest" viewBox="0 0 24 24">
+                <path d="M8 20l4 -9" />
+                <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" />
+                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+            </symbol>
+            <symbol id="b-instagram" viewBox="0 0 24 24">
+                <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
+                <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                <path d="M16.5 7.5v.01" />
+            </symbol>
+            <symbol id="b-hackerrank" viewBox="0 0 24 24">
+                <path
+                    d="M19.484 5.667c-1.146 -.904 -3.35 -2.394 -6.497 -3.429c-.484 -.159 -.725 -.238 -1.04 -.238c-.314 0 -.556 .08 -1.04 .238c-3.147 1.035 -5.35 2.525 -6.496 3.43c-.402 .317 -.604 .476 -.797 .816c-.194 .341 -.233 .62 -.309 1.178a33 33 0 0 0 -.305 4.338c0 1.742 .165 3.317 .305 4.338c.076 .558 .115 .837 .309 1.178c.193 .34 .395 .5 .797 .817c1.146 .904 3.35 2.394 6.497 3.429c.483 .159 .725 .238 1.04 .238c.314 0 .555 -.08 1.04 -.238c3.146 -1.035 5.35 -2.525 6.496 -3.43c.402 -.317 .603 -.476 .797 -.816c.194 -.341 .232 -.62 .309 -1.178c.14 -1.021 .305 -2.596 .305 -4.338s-.165 -3.317 -.305 -4.338c-.077 -.558 -.115 -.837 -.309 -1.178s-.395 -.5 -.797 -.817" />
+                <path d="M9 8v7" />
+                <path d="M9 12h6" />
+                <path d="M16 16h-2l1 1l1 -1" />
+                <path d="M8 8h2l-1 -1l-1 1" />
+                <path d="M15 9v7" />
+            </symbol>
+            <symbol id="b-code" viewBox="0 0 24 24">
+                <path d="M7 8l-4 4l4 4" />
+                <path d="M17 8l4 4l-4 4" />
+                <path d="M14 4l-4 16" />
+            </symbol>
+            <symbol id="b-world" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                <path d="M3.6 9h16.8" />
+                <path d="M3.6 15h16.8" />
+                <path d="M11.5 3a17 17 0 0 0 0 18" />
+                <path d="M12.5 3a17 17 0 0 1 0 18" />
+            </symbol>
+            <symbol id="b-copy" viewBox="0 0 24 24">
+                <path
+                    d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+                <path
+                    d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+            </symbol>
+            <symbol id="b-link" viewBox="0 0 24 24">
+                <path d="M9 15l6 -6" />
+                <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+                <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />
+            </symbol>
+            <symbol id="b-check" viewBox="0 0 24 24">
+                <path d="M5 12l5 5l10 -10" />
+            </symbol>
+        </defs>
+    </svg>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="win">
+        <nav class="side" aria-label="Sections">
+            <div class="brand mono"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                    <use href="#b-code" />
+                </svg>LILO</div>
+            <button class="tab" data-tab="home"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-home" />
+                </svg>Home</button>
+            <!-- <button class="tab" data-tab="timeline"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-timeline" />
+                </svg>Timeline</button> -->
+            <button class="tab" data-tab="projects"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-folder" />
+                </svg>Projects</button>
+            <button class="tab" data-tab="skills"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-bolt" />
+                </svg>Skills</button>
+            <!-- <button class="tab" data-tab="leadership"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-users" />
+                </svg>Leadership</button> -->
+            <!-- <button class="tab" data-tab="beyond"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-star" />
+                </svg>Beyond code</button> -->
+            <button class="tab" data-tab="contact"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                    <use href="#i-mail" />
+                </svg>Contact</button>
+        </nav>
+        <main class="main">
+            <div class="bar"><span class="path" id="path">loki / home</span><a class="chip"
+                    href="mailto:lilo.suryo@gmail.com">Open to Freelance</a></div>
 
-
-    <!-- # preloader
-    ================================================== -->
-    <div id="preloader">
-        <div id="loader">
-        </div>
-    </div>
-
-
-    <!-- # page wrap
-    ================================================== -->
-    <div class="s-pagewrap">
-
-        <div class="circles">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-
-        <!-- ## site header 
-        ================================================== -->
-        <header class="s-header">
-
-            <div class="header-mobile">
-                <span class="mobile-home-link"><a href="index.html">Lilo Surya Waskita</a></span>
-                <a class="mobile-menu-toggle" href="#0"><span>Menu</span></a>
-            </div>
-
-            <div class="row wide main-nav-wrap">
-                <nav class="column lg-12 main-nav">
-                    <ul>
-                        <li><a href="index.html" class="home-link">Lilo Surya Waskita</a></li>
-                        <li class="current"><a href="#intro" class="smoothscroll">Intro</a></li>
-                        <li><a href="#about" class="smoothscroll">About</a></li>
-                        <li><a href="#works" class="smoothscroll">Works</a></li>
-                        <li><a href="#contact" class="smoothscroll">Say Hello</a></li>
-                    </ul>
-                </nav>
-            </div>
-
-        </header> <!-- end s-header -->
-
-
-        <!-- ## main content
-        ==================================================- -->
-        <main class="s-content">
-
-
-            <!-- ### intro
-            ================================================== -->
-            <section id="intro" class="s-intro target-section">
-
-                <div class="row intro-content wide">
-
-                    <div class="column">
-                        <div class="text-pretitle with-line">
-                            Hello World
-                        </div>
-
-                        <h1 class="text-huge-title">
-                            I'm a Passionate <br>
-                            Fullstack Developer
-                        </h1>
-                    </div>
-
-                    <ul class="intro-social">
-                        <li>
-                            <a href="https://github.com/LiloLabo" target="_blank">Github</a>
-                        </li>
-                        <li>
-                            <a href="https://www.dicoding.com/users/lilolabo/academies" target="_blank">Dicoding</a>
-                        </li>
-                    </ul>
-
-                </div> <!-- end intro content -->
-
-                <a href="#about" class="intro-scrolldown smoothscroll">
-                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                        fill-rule="evenodd" clip-rule="evenodd">
-                        <path
-                            d="M11 21.883l-6.235-7.527-.765.644 7.521 9 7.479-9-.764-.645-6.236 7.529v-21.884h-1v21.883z" />
-                    </svg>
-                </a>
-
-            </section> <!-- end s-intro -->
-
-
-            <!-- ### about
-            ================================================== -->
-            <section id="about" class="s-about target-section">
-
-
-                <div class="row about-info wide" data-animate-block>
-
-                    <div class="column lg-6 md-12 about-info__pic-block">
-                        <div class="image-container">
-                            <img src="images/bg1.webp" srcset="images/bg1.webp 1x, images/bg1.webp 2x" alt=""
-                                class="about-info__pic" data-animate-el>
-                            <div class="fade-overlay"></div>
-                        </div>
-                    </div>
-
-                    <div class="column lg-6 md-12">
-                        <div class="about-info__text">
-
-                            <h2 class="text-pretitle with-line" data-animate-el>
-                                About
-                            </h2>
-                            <p class="attention-getter" data-animate-el>
-                                I turn ideas and coffee to super apps
-                            </p>
-                            <!-- <a href="#0" class="btn btn--medium u-fullwidth" data-animate-el>Download CV</a> -->
-
-                        </div>
-                    </div>
-                </div> <!-- about-info -->
-
-            </section> <!-- end s-about -->
-
-
-            <!-- ### works
-            ================================================== -->
-            <section id="works" class="s-works target-section">
-
-
-                <div class="row works-portfolio">
-
-                    <div class="column lg-12" data-animate-block>
-
-                        <h2 class="text-pretitle" data-animate-el>
-                            Expertise
-                        </h2>
-                        <p class="h1" data-animate-el>
-                            Tech Stack
-                        </p>
-
-                        <ul class="folio-list row block-lg-one-half block-stack-on-1000">
-
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-01">
-                                    <div class="folio-list__item-pic">
-                                        <img src="images/skill-icons/Java-Dark.svg" alt="">
-                                    </div>
-
-                                    <div class="folio-list__item-text">
-                                        <div class="folio-list__item-cat">
-                                            Build Once, Run Anywhere
-                                        </div>
-                                        <div class="folio-list__item-title">
-                                            JAVA
-                                        </div>
-                                    </div>
-                                </a>
-                                <a class="folio-list__proj-link" href="#" title="project link">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
-                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                                    </svg>
-                                </a>
-                            </li> <!--end folio-list__item -->
-
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-02">
-                                    <div class="folio-list__item-pic">
-                                        <img src="images/skill-icons/PHP-Dark.svg" alt="">
-                                    </div>
-
-                                    <div class="folio-list__item-text">
-                                        <div class="folio-list__item-cat">
-                                            The GOAT
-                                        </div>
-                                        <div class="folio-list__item-title">
-                                            PHP
-                                        </div>
-                                    </div>
-                                </a>
-                                <a class="folio-list__proj-link" href="#" title="project link">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
-                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                                    </svg>
-                                </a>
-                            </li> <!--end folio-list__item -->
-
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-03">
-                                    <div class="folio-list__item-pic">
-                                        <img src="images/skill-icons/JavaScript.svg" alt="">
-                                    </div>
-
-                                    <div class="folio-list__item-text">
-                                        <div class="folio-list__item-cat">
-                                            The Language of the web
-                                        </div>
-                                        <div class="folio-list__item-title">
-                                            Javascript
-                                        </div>
-                                    </div>
-                                </a>
-                                <a class="folio-list__proj-link" href="#" title="project link">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
-                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                                    </svg>
-                                </a>
-                            </li> <!--end folio-list__item -->
-
-                            <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="#modal-04">
-                                    <div class="folio-list__item-pic">
-                                        <img src="images/skill-icons/GoLang.svg" alt="">
-                                    </div>
-
-                                    <div class="folio-list__item-text">
-                                        <div class="folio-list__item-cat">
-                                            Powerful Hero
-                                        </div>
-                                        <div class="folio-list__item-title">
-                                            Golang
-                                        </div>
-                                    </div>
-                                </a>
-                                <a class="folio-list__proj-link" href="#" title="project link">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
-                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                                    </svg>
-                                </a>
-                            </li> <!--end folio-list__item -->
-
-                        </ul> <!-- end folio-list -->
-
-                    </div> <!-- end column -->
-
-
-                    <!-- Modal Templates Popup
-                    -------------------------------------------- -->
-                    <div id="modal-01" hidden>
-                        <div class="modal-popup">
-                            <img src="images/skill-icons/Java-Dark.svg" alt="">
-
-                            <div class="modal-popup__desc">
-                                <h5>JAVA</h5>
-                                <p>Oracle Java is the #1 programming language and development platform. It reduces
-                                    costs, shortens development timeframes, drives innovation, and improves application
-                                    services. Java continues to be the development platform of choice for enterprises
-                                    and developers.</p>
-                                <ul class="modal-popup__cat">
-                                    <li>Web</li>
-                                    <li>Desktop</li>
-                                    <li>Mobile</li>
-                                </ul>
+            <section class="panel" id="home">
+                <h1>Hello, I'm Lilo</h1>
+                <div class="box hero">
+                    <div class="photo"><img src="portrait.jpeg" alt="Portrait of Lilo"></div>
+                    <div class="hero-body">
+                        <div class="name"><span>Lilo Surya Waskita</span>
+                            <div class="mini">
+                                <a href="https://github.com/LiloLabo" target="_blank" rel="noopener"
+                                    aria-label="GitHub"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                        <use href="#b-github" />
+                                    </svg></a>
+                                <!-- <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener"
+                                    aria-label="LinkedIn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                        <use href="#b-linkedin" />
+                                    </svg></a> -->
                             </div>
-
-                            <a href="https://www.java.com/en/" target="_blank" class="modal-popup__details">Project
-                                link</a>
                         </div>
-                    </div> <!-- end modal -->
-
-                    <div id="modal-02" hidden>
-                        <div class="modal-popup">
-                            <img src="images/skill-icons/PHP-Dark.svg" alt="">
-
-                            <div class="modal-popup__desc">
-                                <h5>PHP</h5>
-                                <p>A popular general-purpose scripting language that is especially suited to web
-                                    development.
-                                    Fast, flexible and pragmatic, PHP powers everything from your blog to the most
-                                    popular websites in the world.
-                                </p>
-                                <ul class="modal-popup__cat">
-                                    <li>Web</li>
-                                    <li>Mobile</li>
-                                </ul>
-                            </div>
-
-                            <a href="https://www.php.net/" target="_blank" class="modal-popup__details">Project link</a>
-                        </div>
-                    </div> <!-- end modal -->
-
-                    <div id="modal-03" hidden>
-                        <div class="modal-popup">
-                            <img src="images/skill-icons/JavaScript.svg" alt="">
-
-                            <div class="modal-popup__desc">
-                                <h5>Javascript</h5>
-                                <p>A dynamic and interpreted programming language primarily used for web development,
-                                    but also in various other applications like server-side development with Node.js and
-                                    mobile app development. </p>
-                                <ul class="modal-popup__cat">
-                                    <li>Web</li>
-                                    <li>Mobile</li>
-                                </ul>
-                            </div>
-
-                            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank"
-                                class="modal-popup__details">Project link</a>
-                        </div>
-                    </div> <!-- end modal -->
-
-                    <div id="modal-04" hidden>
-                        <div class="modal-popup">
-                            <img src="images/skill-icons/GoLang.svg" alt="">
-
-                            <div class="modal-popup__desc">
-                                <h5>Golang</h5>
-                                <p>A small language that compiles fast makes for a happy developer.</p>
-                                <ul class="modal-popup__cat">
-                                    <li>Web</li>
-                                </ul>
-                            </div>
-
-                            <a href="https://go.dev/" target="_blank" class="modal-popup__details">Project link</a>
-                        </div>
-                    </div> <!-- end modal -->
-
-                </div> <!-- end works-portfolio -->
-
-            </section> <!-- end s-works -->
-
-
-            <!-- ### contact
-            ================================================== -->
-            <section id="contact" class="s-contact target-section">
-
-                <div class="row contact-top">
-                    <div class="column lg-12">
-                        <h2 class="text-pretitle">
-                            Get In Touch
-                        </h2>
-
-                        <p class="h1">
-                            I'm open to remote/offline freelance work
-                        </p>
-                    </div>
-                </div> <!-- end contact-top -->
-
-                <div class="row contact-bottom">
-                    <div class="column lg-3 md-5 tab-6 stack-on-550 contact-block">
-                        <h3 class="text-pretitle">Reach me at</h3>
-                        <p class="contact-links">
-                            <a href="mailto:lilo.suryo@gmail.com" class="mailtoui">lilo.suryo@gmail.com</a> <br>
-                            <a href="https://wa.me/62895638020082">+62 8956 3802 0082</a>
-                        </p>
-                    </div>
-                    <div class="column lg-4 md-5 tab-6 stack-on-550 contact-block">
-                        <h3 class="text-pretitle">Social</h3>
-                        <ul class="contact-social">
-                            <li>
-                                <a href="https://github.com/LiloLabo" target="_blank">Github</a>
-                            </li>
-                            <li>
-                                <a href="https://www.dicoding.com/users/lilolabo/academies" target="_blank">Dicoding</a>
-                            </li>
+                        <p class="role">Open to SE | SDE &amp; DevOps roles</p>
+                        <ul class="facts">
+                            <!-- <li><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                                    <use href="#i-school" />
+                                </svg>Computer Science and Design, ESEC, Erode</li> -->
+                            <li><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                                    <use href="#i-pin" />
+                                </svg>Madiun, Indonesia</li>
                         </ul>
+                        <div class="row">
+                            <a class="btn dark" href="mailto:lilo.suryo@gmail.com" data-open="contact-dialog">Contact
+                                me</a>
+                            <a class="btn" href="CV.pdf" target="_blank" rel="noopener">Resume</a>
+                        </div>
                     </div>
-                    <div class="column lg-4 md-12 contact-block">
-                        <a href="https://wa.me/62895638020082"
-                            class="mailtoui btn btn--medium u-fullwidth contact-btn">Say Hello.</a>
-                    </div>
-                </div> <!-- end contact-bottom -->
-
-            </section> <!-- end contact -->
-
-        </main> <!-- end s-content -->
-
-
-        <!-- ## footer
-        ================================================== -->
-        <footer class="s-footer">
-
-            <div class="row">
-                <div class="column ss-copyright">
-                    <span>© Copyright 2025</span>
-                    <span>Made with &#10084; in Indonesia</span>
                 </div>
-
-                <div class="ss-go-top">
-                    <a class="smoothscroll" title="Back to Top" href="#top">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd"
-                            clip-rule="evenodd">
-                            <path
-                                d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z" />
-                        </svg>
+                <h2 class="sub">Featured projects</h2>
+                <div class="grid">
+                    <a class="box" href="https://markas-oprek.blogspot.com/" target="_blank" rel="noopener">
+                        <h3>Blogspot SEO Friendly</h3>
+                        <p>My first personal coding project</p>
                     </a>
                 </div>
+            </section>
+
+            <section class="panel" id="timeline">
+                <h2>Timeline</h2>
+                <ol class="tl">
+                    <li><span class="num">1</span><span class="when">2023</span>
+                        <div class="box">Started coding in Python.</div>
+                    </li>
+                    <li><span class="num">2</span><span class="when">2024</span>
+                        <div class="box">Built my first project, a weather CLI.</div>
+                    </li>
+                    <li><span class="num">3</span><span class="when">2025</span>
+                        <div class="box">Focused on DSA and started real-world projects.</div>
+                    </li>
+                    <li><span class="num">4</span><span class="when">Sept 2025</span>
+                        <div class="box">Became Joint Secretary of the department and ran its events.</div>
+                    </li>
+                    <li><span class="num">5</span><span class="when">Late 2025</span>
+                        <div class="box">Got exposure to cloud and DevOps.</div>
+                    </li>
+                    <li><span class="num">6</span><span class="when">2026</span>
+                        <div class="box">Started building full-stack projects with Python.</div>
+                    </li>
+                    <li><span class="num">7</span><span class="when">2026</span>
+                        <div class="box">Elected department President and managed hackathon events.</div>
+                    </li>
+                    <li><span class="num">8</span><span class="when">2026</span>
+                        <div class="box">Learning DevOps and cloud. Landed my first live project.</div>
+                    </li>
+                    <li class="now"><span class="num">9</span><span class="when">Aug to Sept 2026</span>
+                        <div class="box">DevOps intern at CodSoft.</div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="panel" id="projects">
+                <h2>Projects</h2>
+                <div class="plist">
+                    <div class="box prow">
+                        <div>
+                            <h3>Blogspot SEO Friendly</h3>
+                            <p>My first personal coding project</p>
+                        </div><a class="btn live" href="https://markas-oprek.blogspot.com/" target="_blank"
+                            rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#b-world" />
+                            </svg>Live</a>
+                    </div>
+                    <div class="box prow">
+                        <div>
+                            <h3>Mini Application Unit Converter CLI</h3>
+                            <p>First hands-on project with Rust</p>
+                        </div><a class="btn" href="https://github.com/LiloLabo/Mini-Application-Unit-Converter-CLI"
+                            target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#b-github" />
+                            </svg>GitHub</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="skills">
+                <h2>Skills</h2>
+                <div class="grid">
+                    <div class="box">
+                        <h3>Languages</h3>
+                        <p>PHP, JavaScript, Go, Python, SQL</p>
+                    </div>
+                    <div class="box">
+                        <h3>Backend</h3>
+                        <p>FastAPI, Go Fiber, Axum Rust</p>
+                    </div>
+                    <div class="box">
+                        <h3>Database</h3>
+                        <p>MySQL, PostgreSQL</p>
+                    </div>
+                    <div class="box">
+                        <h3>DevOps</h3>
+                        <p>Docker, Nginx, GitHub Actions, Traefik, Linux, Git</p>
+                    </div>
+                    <div class="box">
+                        <h3>Cloud</h3>
+                        <p>AWS, Tencent Cloud</p>
+                    </div>
+                    <div class="box">
+                        <h3>Frontend</h3>
+                        <p>HTML, CSS, JavaScript, React.js, Vue.js</p>
+                    </div>
+                </div>
+                <h2 class="sub">Coding profiles</h2>
+                <div class="grid">
+                    <a class="box" href="https://github.com/LiloLabo" target="_blank" rel="noopener">
+                        <h3><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#b-github" />
+                            </svg> GitHub</h3>
+                        <p>LiloLabo</p>
+                    </a>
+                    <!-- <a class="box" href="https://leetcode.com/u/" target="_blank" rel="noopener">
+                        <h3><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#b-code" />
+                            </svg> LeetCode</h3>
+                        <p></p>
+                    </a>
+                    <a class="box" href="https://www.hackerrank.com/" target="_blank" rel="noopener">
+                        <h3><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#b-hackerrank" />
+                            </svg> HackerRank</h3>
+                        <p></p>
+                    </a> -->
+                </div>
+            </section>
+
+            <section class="panel" id="leadership">
+                <h2>Leadership</h2>
+                <div class="grid">
+                    <div class="box">
+                        <h3>Department President</h3>
+                        <p>Elected in 2026. Managed hackathon events.</p>
+                    </div>
+                    <div class="box">
+                        <h3>Joint Secretary</h3>
+                        <p>From Sept 2025. Conducted department events.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="beyond">
+                <h2>Beyond code</h2>
+                <div class="grid">
+                    <div class="box icobox"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                            <use href="#i-pencil" />
+                        </svg>
+                        <h3>Writing</h3>
+                    </div>
+                    <div class="box icobox"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                            <use href="#i-music" />
+                        </svg>
+                        <h3>Music</h3>
+                    </div>
+                    <div class="box icobox"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                            <use href="#i-video" />
+                        </svg>
+                        <h3>Videography</h3>
+                    </div>
+                    <div class="box icobox"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                            <use href="#i-camera" />
+                        </svg>
+                        <h3>Photography</h3>
+                    </div>
+                    <div class="box icobox"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                            <use href="#i-game" />
+                        </svg>
+                        <h3>Gaming</h3>
+                    </div>
+                    <div class="box icobox"><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                            <use href="#i-movie" />
+                        </svg>
+                        <h3>Film critic</h3>
+                    </div>
+                </div>
+                <div class="socials">
+                    <a class="soc" href="https://in.pinterest.com/lokifr0313/" target="_blank" rel="noopener"
+                        aria-label="Pinterest"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#b-pinterest" />
+                        </svg>Pinterest</a>
+                    <a class="soc" href="#" aria-label="Instagram"><svg class="bi" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <use href="#b-instagram" />
+                        </svg>Instagram</a>
+                    <a class="soc" href="https://boxd.it/fg8ej" target="_blank" rel="noopener"
+                        aria-label="Letterboxd"><svg class="lb" viewBox="0 0 26 16" aria-hidden="true">
+                            <circle cx="5.5" cy="8" r="5.5" fill="#00E054" />
+                            <circle cx="13" cy="8" r="5.5" fill="#FF8000" />
+                            <circle cx="20.5" cy="8" r="5.5" fill="#40BCF4" />
+                        </svg>Letterboxd</a>
+                </div>
+            </section>
+
+            <section class="panel" id="contact">
+                <h2>Contact</h2>
+                <div class="grid">
+                    <a class="box" href="mailto:lilo.suryo@gmail.com">
+                        <h3><svg class="ic" viewBox="0 0 23 23" aria-hidden="true">
+                                <use href="#i-mail" />
+                            </svg> Email</h3>
+                        <p>lilo.suryo@gmail.com</p>
+                    </a>
+                    <!-- <a class="box" href="https://www.linkedin.com/in/" target="_blank"
+                        rel="noopener">
+                        <h3><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#b-linkedin" />
+                            </svg> LinkedIn</h3>
+                        <p></p>
+                    </a> -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <div class="modal" id="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="mname" hidden>
+        <div class="mwin">
+            <div class="mbar">
+                <div class="dots"><button class="dot r" type="button" aria-label="Close"
+                        data-close>&times;</button><span class="dot y" aria-hidden="true">&minus;</span><span
+                        class="dot g" aria-hidden="true">+</span></div>
+                <div class="mtitle">Contacts</div>
             </div>
-
-        </footer> <!-- end s-footer -->
-
-    </div> <!-- end -s-pagewrap -->
-
-
-    <!-- Java Script
-    ================================================== -->
-    <script src="js/plugins.js"></script>
-    <script src="js/main.js"></script>
-
+            <div class="mbody">
+                <h2 class="mname" id="mname">Lilo Surya Waskita</h2>
+                <div class="mact">
+                    <button class="btn big live" type="button" id="copy-mail"><svg class="bi" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <use href="#b-copy" />
+                        </svg><span>Copy email</span></button>
+                    <!-- <a class="btn big" href="https://www.linkedin.com/in/" target="_blank"
+                        rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#b-linkedin" />
+                        </svg></a> -->
+                </div>
+                <div class="sr-only" role="status" aria-live="polite" id="copy-status"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const dlg = document.getElementById('contact-dialog');
+            const copyBtn = document.getElementById('copy-mail');
+            const status = document.getElementById('copy-status');
+            const MAIL = 'logesht3103@gmail.com';
+            let opener = null, timer = 0;
+            function open(from) { opener = from; dlg.hidden = false; copyBtn.focus() }
+            function close() { dlg.hidden = true; if (opener) opener.focus() }
+            document.querySelectorAll('[data-open="contact-dialog"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a) }));
+            dlg.querySelector('[data-close]').addEventListener('click', close);
+            dlg.addEventListener('click', e => { if (e.target === dlg) close() });
+            document.addEventListener('keydown', e => {
+                if (dlg.hidden) return;
+                if (e.key === 'Escape') { close(); return }
+                if (e.key === 'Tab') {
+                    const f = [...dlg.querySelectorAll('button,a[href]')];
+                    const first = f[0], last = f[f.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+                }
+            });
+            function fallbackCopy() {
+                const t = document.createElement('textarea');
+                t.value = MAIL; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                let ok = false; try { ok = document.execCommand('copy') } catch (_) { }
+                t.remove(); return ok;
+            }
+            function done(ok) {
+                const label = copyBtn.querySelector('span');
+                const icon = copyBtn.querySelector('use');
+                label.textContent = ok ? 'Copied' : 'Copy failed';
+                icon.setAttribute('href', ok ? '#b-check' : '#b-copy');
+                status.textContent = ok ? 'Email copied to clipboard' : 'Could not copy the email';
+                clearTimeout(timer);
+                timer = setTimeout(() => { label.textContent = 'Copy email'; icon.setAttribute('href', '#b-copy'); status.textContent = '' }, 1800);
+            }
+            copyBtn.addEventListener('click', () => {
+                if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(MAIL).then(() => done(true), () => done(fallbackCopy())) }
+                else done(fallbackCopy());
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            const cv = document.getElementById('bg'), cx = cv.getContext('2d');
+            const S = 48, HOLD = 90, FADE = zeroMotion() ? 120 : 900;
+            const COLS = ['#F2B632', '#B9CDB0', '#E58F73'];
+            const cells = new Map();
+            let W = 0, H = 0, dpr = 1, cur = null, px = null, py = null, raf = 0;
+            function zeroMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches }
+            function size() { dpr = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(performance.now()) }
+            function light(x, y, now) {
+                const k = Math.floor(x / S) + ',' + Math.floor(y / S);
+                let c = cells.get(k);
+                if (!c) { c = { x: Math.floor(x / S), y: Math.floor(y / S), col: COLS[Math.floor(Math.random() * COLS.length)], t: now }; cells.set(k, c) }
+                else if (now - c.t > HOLD + FADE) { c.col = COLS[Math.floor(Math.random() * COLS.length)] }
+                c.t = now;
+                return k;
+            }
+            function draw(now) {
+                cx.clearRect(0, 0, W, H);
+                cx.strokeStyle = '#D3CBB4'; cx.lineWidth = 1.5; cx.beginPath();
+                for (let x = 0; x <= W; x += S) { cx.moveTo(x + .5, 0); cx.lineTo(x + .5, H) }
+                for (let y = 0; y <= H; y += S) { cx.moveTo(0, y + .5); cx.lineTo(W, y + .5) }
+                cx.stroke();
+                let live = false;
+                cells.forEach((c, k) => {
+                    if (k === cur) c.t = now;
+                    const a = 1 - Math.max(0, now - c.t - HOLD) / FADE;
+                    if (a <= 0) { cells.delete(k); return }
+                    live = true;
+                    cx.globalAlpha = a;
+                    cx.fillStyle = c.col; cx.fillRect(c.x * S, c.y * S, S, S);
+                    cx.strokeStyle = '#111'; cx.lineWidth = 2; cx.strokeRect(c.x * S + 1, c.y * S + 1, S - 2, S - 2);
+                    cx.globalAlpha = 1;
+                });
+                return live;
+            }
+            function loop(now) { raf = 0; if (draw(now)) raf = requestAnimationFrame(loop) }
+            function kick() { if (!raf) raf = requestAnimationFrame(loop) }
+            function move(e) {
+                if (e.target.closest && e.target.closest('.win,.modal')) { cur = null; px = null; return }
+                const now = performance.now();
+                let x = e.clientX, y = e.clientY;
+                if (px !== null) {
+                    const d = Math.hypot(x - px, y - py), n = Math.max(1, Math.ceil(d / 12));
+                    for (let i = 1; i < n; i++)light(px + (x - px) * i / n, py + (y - py) * i / n, now);
+                }
+                cur = light(x, y, now); px = x; py = y; kick();
+            }
+            function leave() { cur = null; px = null; kick() }
+            addEventListener('pointermove', move, { passive: true });
+            addEventListener('pointerdown', move, { passive: true });
+            addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') leave() }, { passive: true });
+            document.documentElement.addEventListener('mouseleave', leave);
+            addEventListener('blur', leave);
+            addEventListener('resize', size);
+            size();
+        })();
+    </script>
+    <script>
+        const tabs = [...document.querySelectorAll('.tab')];
+        const panels = [...document.querySelectorAll('.panel')];
+        const label = document.getElementById('path');
+        function show(id, push) {
+            if (!document.getElementById(id)) id = 'home';
+            tabs.forEach(t => { if (t.dataset.tab === id) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current') });
+            panels.forEach(p => p.classList.toggle('on', p.id === id));
+            label.textContent = 'LILO / ' + id;
+            if (push) history.replaceState(null, '', '#' + id);
+            window.scrollTo(0, 0);
+        }
+        tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab, true)));
+        document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.go, true) }));
+        window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+        show(location.hash.slice(1) || 'home');
+    </script>
 </body>
 
 </html>
